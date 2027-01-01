@@ -54,16 +54,17 @@ the list, for example `(new Collator('de_DE'))->sort(...)` from ext-intl.
 ## Names
 
 - **English** names come from Unicode CLDR (`Bavaria`, `Beijing`). Where CLDR
-  has none, or where its key stands for another subdivision than ISO 3166-2
-  today (for example Iran and the regions of Morocco; listed in
-  `tools/sources.php`), the name of Debian iso-codes is used, which follows
-  ISO 3166-2 and is often the local name. With CLDR 49 and iso-codes v4.20.1:
-  4,997 from CLDR, 49 from iso-codes.
+  has none, or where its name is wrong or its key stands for another
+  subdivision than ISO 3166-2 today (for example Iran and the regions of
+  Morocco; listed in `tools/sources.php`), the name of Debian iso-codes is
+  used, which follows ISO 3166-2 and is often the local name. With CLDR 49 and
+  iso-codes v4.20.1: 4,994 from CLDR, 52 from iso-codes.
 - **German** names are the German translations of Debian iso-codes. Where an
-  entry is not translated or marked as fuzzy, the name comes from Unicode CLDR;
-  where CLDR has none either or its key stands for another subdivision, the name of Debian iso-codes is used. With
-  iso-codes v4.20.1 and CLDR 49: 4,856 from iso-codes, 183 from CLDR, 7 from
-  the ISO names.
+  entry is not translated, marked as fuzzy or names another subdivision (listed
+  in `tools/sources.php`), the name comes from Unicode CLDR; where CLDR has
+  none either or is skipped as for English, the name of Debian iso-codes is
+  used. With iso-codes v4.20.1 and CLDR 49: 4,853 from iso-codes, 185 from
+  CLDR, 8 from the ISO names.
 - CLDR marks some names as provisional, and a few are short forms
   (`RU-YEV` is `Jewish`). They are taken as they are. Only the superscript
   number that CLDR adds to tell equal names apart (`Île-de-France²`) is removed.
@@ -76,9 +77,9 @@ The sources are pinned with version and SHA-256 in `tools/sources.php`:
 2. Run `composer generate` (or `php tools/generate.php`); it prints the new
    hashes and stops.
 3. Check the files against the release, paste the hashes, run the generator
-   again and review the diff in `data/`. For a new CLDR release, check that
-   its keys still stand for the same subdivisions as the ISO codes, and adjust
-   `skip` in `tools/sources.php`.
+   again and review the diff in `data/`. For a new release of either source,
+   check that its names still stand for the same subdivisions as the ISO codes,
+   and adjust `skip` in `tools/sources.php`.
 
 The generator needs no Composer autoloader, so it also runs from an installed
 copy of the package. A data file that did not change keeps the date in its

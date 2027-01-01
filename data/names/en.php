@@ -5,7 +5,7 @@ declare(strict_types=1);
 // ISO 3166-2 subdivision names in English: names from
 // Unicode CLDR release-49 common/subdivisions/en.xml (https://github.com/unicode-org/cldr),
 // licensed under Unicode-3.0 (see LICENSES/Unicode-3.0.txt), Copyright © 2001–2026 Unicode, Inc.;
-// where CLDR has none (or its key names another subdivision), the name of data/iso_3166-2.json.
+// where CLDR has none or tools/sources.php skips it, the name of data/iso_3166-2.json.
 // Data from Debian iso-codes v4.20.1 (https://salsa.debian.org/iso-codes-team/iso-codes),
 // licensed under LGPL-2.1-or-later (see LICENSES/LGPL-2.1-or-later.txt).
 // SPDX-FileCopyrightText of data/iso_3166-2.json: 2016 Dr. Tobias Quathamer <toddy@debian.org>
@@ -1612,7 +1612,7 @@ return [
     'GB-PLY' => 'Plymouth',
     'GB-POR' => 'Portsmouth',
     'GB-POW' => 'Powys',
-    'GB-PTE' => 'Peter',
+    'GB-PTE' => 'Peterborough',
     'GB-RCC' => 'Redcar and Cleveland',
     'GB-RCH' => 'Rochdale',
     'GB-RCT' => 'Rhondda Cynon Taf',
@@ -3417,7 +3417,7 @@ return [
     'NO-42' => 'Agder',
     'NO-46' => 'Vestland',
     'NO-50' => 'Trøndelag',
-    'NO-54' => 'Tromssan ja Finmarkun',
+    'NO-54' => 'Troms og Finnmark',
     'NP-P1' => 'Province 1',
     'NP-P2' => 'Province 2',
     'NP-P3' => 'Province 3',
@@ -3445,7 +3445,7 @@ return [
     'NZ-CIT' => 'Chatham Islands',
     'NZ-GIS' => 'Gisborne',
     'NZ-HKB' => 'Hawke’s Bay',
-    'NZ-MBH' => 'Marl',
+    'NZ-MBH' => 'Marlborough',
     'NZ-MWT' => 'Manawatu-Wanganui',
     'NZ-NSN' => 'Nelson',
     'NZ-NTL' => 'Northland',

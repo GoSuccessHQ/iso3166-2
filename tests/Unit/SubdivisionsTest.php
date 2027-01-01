@@ -103,6 +103,26 @@ final class SubdivisionsTest extends TestCase
         self::assertSame('Barishal', $english->get('BD-A')?->name);
     }
 
+    /**
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function namesThatAreWrongInTheirSource(): iterable
+    {
+        yield 'Vitebsk, not Brest' => ['de', 'BY-VI', 'Woblast Wizebsk'];
+        yield 'Ailinglaplap, not Ailinginae' => ['de', 'MH-ALL', 'Ailinglapalap'];
+        yield 'South Banat, not South Bačka' => ['de', 'RS-04', 'Okrug Južni Banat'];
+        yield 'Peterborough, cut off' => ['en', 'GB-PTE', 'Peterborough'];
+        yield 'Marlborough, cut off' => ['en', 'NZ-MBH', 'Marlborough'];
+        yield 'Troms og Finnmark, not English' => ['en', 'NO-54', 'Troms og Finnmark'];
+    }
+
+    #[Test]
+    #[DataProvider('namesThatAreWrongInTheirSource')]
+    public function itReplacesNamesThatAreWrongInTheirSource(string $locale, string $code, string $name): void
+    {
+        self::assertSame($name, new Subdivisions($locale)->get($code)?->name);
+    }
+
     #[Test]
     public function itCarriesTheParent(): void
     {

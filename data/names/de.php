@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-// ISO 3166-2 subdivision names in German: translations of iso_3166-2/de.po; where missing or fuzzy,
-// names from Unicode CLDR release-49 common/subdivisions/de.xml (https://github.com/unicode-org/cldr),
+// ISO 3166-2 subdivision names in German: translations of iso_3166-2/de.po; where missing,
+// fuzzy or skipped in tools/sources.php, names from
+// Unicode CLDR release-49 common/subdivisions/de.xml (https://github.com/unicode-org/cldr),
 // licensed under Unicode-3.0 (see LICENSES/Unicode-3.0.txt), Copyright © 2001–2026 Unicode, Inc.;
 // else the name of data/iso_3166-2.json.
 // Data from Debian iso-codes v4.20.1 (https://salsa.debian.org/iso-codes-team/iso-codes),
@@ -573,7 +574,7 @@ return [
     'BY-HR' => 'Woblast Hrodna',
     'BY-MA' => 'Mahiliou',
     'BY-MI' => 'Woblast Minsk',
-    'BY-VI' => 'Brest',
+    'BY-VI' => 'Woblast Wizebsk',
     'BZ-BZ' => 'Belize',
     'BZ-CY' => 'Cayo',
     'BZ-CZL' => 'Corozal',
@@ -2960,7 +2961,7 @@ return [
     'MG-T' => 'Antananarivo',
     'MG-U' => 'Toliara',
     'MH-ALK' => 'Ailuk',
-    'MH-ALL' => 'Ailinginae',
+    'MH-ALL' => 'Ailinglapalap',
     'MH-ARN' => 'Arno',
     'MH-AUR' => 'Aur',
     'MH-EBO' => 'Ebon',
@@ -3783,7 +3784,7 @@ return [
     'RS-01' => 'Bezirk Severna Bačka',
     'RS-02' => 'Bezirk Srednji Banat',
     'RS-03' => 'Bezirk Severni Banat',
-    'RS-04' => 'Bezirk Južni Bačka',
+    'RS-04' => 'Okrug Južni Banat',
     'RS-05' => 'Bezirk Zapadna Bačka',
     'RS-06' => 'Bezirk Južna Bačka',
     'RS-07' => 'Bezirk Srem',
