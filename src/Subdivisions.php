@@ -46,8 +46,11 @@ final class Subdivisions
         if (self::$locales === null) {
             $locales = [];
 
-            foreach (glob(self::dataDirectory() . '/names/*.php') ?: [] as $file) {
-                $locales[] = basename($file, '.php');
+            // Not glob(): it does not read phar:// and takes brackets in the path as a pattern.
+            foreach (scandir(self::dataDirectory() . '/names') ?: [] as $file) {
+                if (str_ends_with($file, '.php')) {
+                    $locales[] = basename($file, '.php');
+                }
             }
 
             sort($locales);
