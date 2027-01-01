@@ -55,17 +55,18 @@ the list, for example `(new Collator('de_DE'))->sort(...)` from ext-intl.
 
 - **English** names come from Unicode CLDR (`Bavaria`, `Beijing`). Where CLDR
   has none, or where its key stands for another subdivision than ISO 3166-2
-  today (Iran, the regions of Morocco, `UG-331`; listed in
+  today (for example Iran and the regions of Morocco; listed in
   `tools/sources.php`), the name of Debian iso-codes is used, which follows
   ISO 3166-2 and is often the local name. With CLDR 49 and iso-codes v4.20.1:
-  5,002 from CLDR, 44 from iso-codes.
+  5,001 from CLDR, 45 from iso-codes.
 - **German** names are the German translations of Debian iso-codes. Where an
   entry is not translated or marked as fuzzy, the name comes from Unicode CLDR;
-  where CLDR has none either, the name of Debian iso-codes is used. With
-  iso-codes v4.20.1 and CLDR 49: 4,856 from iso-codes, 184 from CLDR, 6 from
+  where CLDR has none either or its key stands for another subdivision, the name of Debian iso-codes is used. With
+  iso-codes v4.20.1 and CLDR 49: 4,856 from iso-codes, 183 from CLDR, 7 from
   the ISO names.
 - CLDR marks some names as provisional, and a few are short forms
-  (`RU-YEV` is `Jewish`). They are taken as they are.
+  (`RU-YEV` is `Jewish`). They are taken as they are. Only the superscript
+  number that CLDR adds to tell equal names apart (`Île-de-France²`) is removed.
 
 ## Updating the data
 

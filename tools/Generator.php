@@ -118,7 +118,9 @@ final class Generator
     /**
      * Reads `common/subdivisions/<lang>.xml` of Unicode CLDR.
      *
-     * CLDR keys are lower case without hyphen (`deby` for `DE-BY`).
+     * CLDR keys are lower case without hyphen (`deby` for `DE-BY`). CLDR ends a name with a
+     * superscript number (`Île-de-France²`) when another key of the country has the same name;
+     * the number is not part of the name and is removed.
      *
      * @return array<string, string> Name keyed by CLDR key.
      */
@@ -137,7 +139,7 @@ final class Generator
 
             foreach ($document->xpath('//subdivisions/subdivision') ?: [] as $node) {
                 $key = (string) $node['type'];
-                $name = trim((string) $node);
+                $name = trim((string) preg_replace('/[¹²³⁴-⁹]+\s*\z/u', '', (string) $node));
 
                 if ($key !== '' && $name !== '' && (string) $node['alt'] === '') {
                     $result[$key] = $name;

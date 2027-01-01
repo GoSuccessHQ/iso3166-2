@@ -30,7 +30,8 @@ licenses. It is not relicensed under MIT.
 
 Changes: the data files are a modified version of these sources, changed by
 GoSuccess GmbH. tools/generate.php converts them to PHP arrays, picks one
-name per subdivision and language from the sources above, and skips CLDR
+name per subdivision and language from the sources above, removes the
+superscript numbers with which CLDR tells equal names apart, and skips CLDR
 names whose key stands for another subdivision than in ISO 3166-2 today
 (listed in tools/sources.php). The header of each data file states its
 sources and the date of its last change. Nothing else is changed.
