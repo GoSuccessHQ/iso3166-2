@@ -93,6 +93,17 @@ final class SubdivisionsTest extends TestCase
     }
 
     #[Test]
+    public function itDoesNotSwapACityAndItsCountyOrADistrictAndItsDivision(): void
+    {
+        $english = new Subdivisions('en');
+
+        self::assertSame('Chiayi', $english->get('TW-CYI')?->name);
+        self::assertSame('Chiayi', $english->get('TW-CYQ')?->name);
+        self::assertSame('Barishal', $english->get('BD-06')?->name);
+        self::assertSame('Barishal', $english->get('BD-A')?->name);
+    }
+
+    #[Test]
     public function itCarriesTheParent(): void
     {
         $ain = new Subdivisions()->get('FR-01');

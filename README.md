@@ -58,7 +58,7 @@ the list, for example `(new Collator('de_DE'))->sort(...)` from ext-intl.
   today (for example Iran and the regions of Morocco; listed in
   `tools/sources.php`), the name of Debian iso-codes is used, which follows
   ISO 3166-2 and is often the local name. With CLDR 49 and iso-codes v4.20.1:
-  5,001 from CLDR, 45 from iso-codes.
+  4,997 from CLDR, 49 from iso-codes.
 - **German** names are the German translations of Debian iso-codes. Where an
   entry is not translated or marked as fuzzy, the name comes from Unicode CLDR;
   where CLDR has none either or its key stands for another subdivision, the name of Debian iso-codes is used. With

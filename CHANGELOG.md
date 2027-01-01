@@ -14,3 +14,6 @@
   `EE-663`, `EE-796`, `EE-897`, `EE-899`, `EE-917`, `FR-IDF`, `NP-P4`, `NP-P6`,
   `UG-330`. In German, `ES-NA` is `Navarra`, no longer the name of the
   community `ES-NC`.
+- English names of two swapped pairs (#3): `TW-CYI` (city) is `Chiayi` instead
+  of `Chiayi County`, like `TW-CYQ` (county); `BD-06` (district) and `BD-A`
+  (division) are `Barishal` instead of `Barisal Division` and `Barisal`.
