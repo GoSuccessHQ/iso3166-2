@@ -116,7 +116,11 @@ foreach ($files as $path => $content) {
         continue;
     }
 
-    file_put_contents($root . '/' . $path, $content);
+    if (file_put_contents($root . '/' . $path, $content) !== strlen($content)) {
+        fwrite(STDERR, "Could not write {$path}\n");
+        exit(1);
+    }
+
     echo "Wrote {$path}\n";
 }
 
