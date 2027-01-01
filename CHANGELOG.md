@@ -8,3 +8,9 @@
   or below a directory with brackets in its name (#4).
 - `tools/generate.php` stops with an error when it cannot write a data file;
   before, it reported success (#5).
+- Names no longer contain the superscript numbers with which CLDR tells equal
+  names apart, for example `Île-de-France` instead of `Île-de-France²` (#2).
+  Changed in English: `CI-BS`, `CI-DN`, `CI-LC`, `CI-LG`, `CI-VB`, `CI-ZZ`,
+  `EE-663`, `EE-796`, `EE-897`, `EE-899`, `EE-917`, `FR-IDF`, `NP-P4`, `NP-P6`,
+  `UG-330`. In German, `ES-NA` is `Navarra`, no longer the name of the
+  community `ES-NC`.

@@ -17,7 +17,7 @@ declare(strict_types=1);
 // SPDX-FileCopyrightText of iso_3166-2/de.po: 2020 Serge Karpesh <skarpiesz@gmail.com>
 // SPDX-FileCopyrightText of iso_3166-2/de.po: 2022 Nathan Schimmoller <nschimmo@gmail.com>
 // SPDX-FileCopyrightText of iso_3166-2/de.po: 2025 Serhii Horichenko <serhii@horichenko.com>
-// Modified by GoSuccess GmbH on 2026-11-21: converted to PHP arrays by tools/generate.php from the
+// Modified by GoSuccess GmbH on 2027-01-01: converted to PHP arrays by tools/generate.php from the
 // pinned sources in tools/sources.php. Do not edit; changes are lost on the next run.
 
 return [
@@ -1256,7 +1256,7 @@ return [
     'ES-MD' => 'Madrid',
     'ES-ML' => 'Melilla',
     'ES-MU' => 'Murcia',
-    'ES-NA' => 'Autonome Gemeinschaft Navarra²',
+    'ES-NA' => 'Navarra',
     'ES-NC' => 'Autonome Gemeinschaft Navarra',
     'ES-O' => 'Asturien',
     'ES-OR' => 'Ourense [Orense]',

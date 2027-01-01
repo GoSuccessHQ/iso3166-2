@@ -59,6 +59,17 @@ final class GeneratorTest extends TestCase
     }
 
     #[Test]
+    public function itRemovesTheMarkersCldrAddsToEqualNames(): void
+    {
+        $xml = '<ldml><subdivisions>'
+            . '<subdivision type="ee899">Viljandi³</subdivision>'
+            . '<subdivision type="fridf">Île-de-France²</subdivision>'
+            . '</subdivisions></ldml>';
+
+        self::assertSame(['ee899' => 'Viljandi', 'fridf' => 'Île-de-France'], Generator::parseCldr($xml));
+    }
+
+    #[Test]
     public function itPrefersTheTranslationThenCldrThenTheIsoName(): void
     {
         $codes = Generator::parseIsoCodes($this->fixture('iso_3166-2.json'));

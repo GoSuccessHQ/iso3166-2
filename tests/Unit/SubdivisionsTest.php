@@ -72,6 +72,27 @@ final class SubdivisionsTest extends TestCase
     }
 
     #[Test]
+    public function noNameContainsAMarkerOfCldr(): void
+    {
+        self::assertSame('Île-de-France', new Subdivisions('en')->get('FR-IDF')?->name);
+
+        foreach (Subdivisions::supportedLocales() as $locale) {
+            foreach (new Subdivisions($locale)->all() as $subdivision) {
+                self::assertDoesNotMatchRegularExpression('/[¹²³⁴-⁹]/u', $subdivision->name, "{$locale}: {$subdivision->code}");
+            }
+        }
+    }
+
+    #[Test]
+    public function itNamesTheProvinceOfNavarraNotTheCommunity(): void
+    {
+        $german = new Subdivisions('de');
+
+        self::assertSame('Navarra', $german->get('ES-NA')?->name);
+        self::assertSame('Autonome Gemeinschaft Navarra', $german->get('ES-NC')?->name);
+    }
+
+    #[Test]
     public function itCarriesTheParent(): void
     {
         $ain = new Subdivisions()->get('FR-01');

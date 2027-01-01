@@ -35,7 +35,8 @@ return [
         /*
          * Codes whose CLDR key names a different subdivision than ISO 3166-2 today, checked for
          * release-49: CLDR keeps the old numbering of Iran and the 16 former regions of Morocco,
-         * and reuses `ug331` for Zombo. These names come from iso-codes instead. Review this list
+         * reuses `ug331` for Zombo, and gives the province `esna` the German name of the community
+         * `esnc`. These names come from iso-codes instead. Review this list
          * with every new CLDR release.
          */
         'skip' => [
@@ -43,6 +44,7 @@ return [
             'MA-01', 'MA-02', 'MA-03', 'MA-04', 'MA-05', 'MA-06',
             'MA-07', 'MA-08', 'MA-09', 'MA-10', 'MA-11', 'MA-12',
             'UG-331',
+            'ES-NA',
         ],
     ],
 ];
