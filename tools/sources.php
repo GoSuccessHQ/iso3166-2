@@ -19,6 +19,12 @@ return [
                 'sha256' => '8483b0242d080b966ae30a2acb4a983428527ca10891518bb17ff6f16152a5e7',
             ],
         ],
+        /*
+         * Codes whose translation in de.po names a different subdivision, checked for v4.20.1:
+         * Vitebsk is "Brest", Ailinglaplap is "Ailinginae" and South Banat is "Južni Bačka". These
+         * names come from CLDR instead. Review this list with every new release of iso-codes.
+         */
+        'skip' => ['BY-VI', 'MH-ALL', 'RS-04'],
     ],
     'cldr' => [
         'version' => 'release-49',
@@ -33,12 +39,13 @@ return [
             ],
         ],
         /*
-         * Codes whose CLDR key names a different subdivision than ISO 3166-2 today, checked for
+         * Codes whose CLDR name is not the name of the subdivision in ISO 3166-2 today, checked for
          * release-49: CLDR keeps the old numbering of Iran and the 16 former regions of Morocco,
          * reuses `ug331` for Zombo, and gives the province `esna` the German name of the community
          * `esnc`. It swaps the city and the county of Chiayi (`twcyi`, `twcyq`) and the district
-         * and the division of Barishal (`bd06`, `bda`). These names come from iso-codes instead. Review this list
-         * with every new CLDR release.
+         * and the division of Barishal (`bd06`, `bda`). The English names of `gbpte` ("Peter") and
+         * `nzmbh` ("Marl") are cut off, and that of `no54` is not English. These names come from
+         * iso-codes instead. Review this list with every new CLDR release.
          */
         'skip' => [
             'IR',
@@ -48,6 +55,7 @@ return [
             'ES-NA',
             'TW-CYI', 'TW-CYQ',
             'BD-06', 'BD-A',
+            'GB-PTE', 'NZ-MBH', 'NO-54',
         ],
     ],
 ];

@@ -49,7 +49,7 @@ $fetch = static function (string $source, string $file) use ($sources, &$missing
 $cldrSkip = $sources['cldr']['skip'] ?? [];
 $isoCodes = Generator::parseIsoCodes($fetch('iso-codes', 'iso_3166-2.json'));
 $germanPo = $fetch('iso-codes', 'de.po');
-$german = Generator::parsePo($germanPo);
+$german = array_diff_key(Generator::parsePo($germanPo), array_flip($sources['iso-codes']['skip'] ?? []));
 $cldrGerman = Generator::withoutCodes(Generator::parseCldr($fetch('cldr', 'de.xml')), $cldrSkip);
 $cldrEnglish = Generator::withoutCodes(Generator::parseCldr($fetch('cldr', 'en.xml')), $cldrSkip);
 
@@ -87,13 +87,13 @@ $files = [
         $englishNames['names'],
         "ISO 3166-2 subdivision names in English: names from\n"
         . $cldrNotice('en.xml') . ";\n"
-        . "where CLDR has none (or its key names another subdivision), the name of data/iso_3166-2.json.\n"
+        . "where CLDR has none or tools/sources.php skips it, the name of data/iso_3166-2.json.\n"
         . "{$isoNotice}\n{$modified}",
     ),
     'data/names/de.php' => Generator::export(
         $germanNames['names'],
-        "ISO 3166-2 subdivision names in German: translations of iso_3166-2/de.po; where missing or fuzzy,\n"
-        . 'names from ' . $cldrNotice('de.xml') . ";\n"
+        "ISO 3166-2 subdivision names in German: translations of iso_3166-2/de.po; where missing,\n"
+        . "fuzzy or skipped in tools/sources.php, names from\n" . $cldrNotice('de.xml') . ";\n"
         . "else the name of data/iso_3166-2.json.\n"
         . "{$isoNotice}\n{$germanCopyrights}\n{$modified}",
     ),

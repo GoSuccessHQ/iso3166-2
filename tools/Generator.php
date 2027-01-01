@@ -154,10 +154,10 @@ final class Generator
     }
 
     /**
-     * Drops CLDR names whose keys do not match the current ISO 3166-2 codes.
+     * Drops CLDR names that are not the name of the subdivision in ISO 3166-2 today.
      *
      * CLDR keeps some codes that ISO has renumbered or reused (Iran, the regions of Morocco), so
-     * the same key names a different subdivision there. An entry is a full code (`MA-01`) or a
+     * the same key names a different subdivision there; a few other names are wrong. An entry is a full code (`MA-01`) or a
      * country (`IR`) for all its codes.
      *
      * @param array<string, string> $cldr From {@see self::parseCldr()}.
